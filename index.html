@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=414, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tabby - Choose Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    :root {
+      --tui-bg-general: #f2f5f7;
+      --tui-bg-surface: #ffffff;
+      --tui-front-primary: #1d2329;
+      --tui-front-secondary: #7f8b99;
+      --tui-front-tertiary: #a8b2bd;
+      --tui-border-default: #e5e9ed;
+      --tui-chip-selected-bg: #1d2329;
+      --tui-chip-selected-text: #ffffff;
+      --tui-chip-bg: #ffffff;
+      --tui-chip-border: #d5dae0;
+      --tui-button-bg: #1d2329;
+      --tui-button-text: #ffffff;
+      --tui-icon-accent: #7c6ccd;
+      --tui-icon-accent-bg: #eee9f8;
+    }
+
+    html, body {
+      height: 100%;
+      background: #e8ebee;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Phone Frame */
+    .phone-frame {
+      width: 414px;
+      height: 896px;
+      background: var(--tui-bg-general);
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+    }
+
+    /* iOS Status Bar */
+    .status-bar {
+      height: 54px;
+      padding: 14px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--tui-bg-general);
+      flex-shrink: 0;
+    }
+
+    .status-bar-time {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: var(--tui-front-primary);
+      width: 54px;
+    }
+
+    .dynamic-island {
+      width: 126px;
+      height: 37px;
+      background: #000;
+      border-radius: 24px;
+    }
+
+    .status-bar-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 54px;
+      justify-content: flex-end;
+    }
+
+    /* Safari URL Bar */
+    .safari-bar {
+      height: 44px;
+      margin: 0 8px;
+      background: var(--tui-bg-surface);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      flex-shrink: 0;
+    }
+
+    .safari-bar-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--tui-front-primary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .safari-bar-text svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .safari-action {
+      color: var(--tui-front-secondary);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    /* Navigation Bar */
+    .nav-bar {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--tui-bg-general);
+      flex-shrink: 0;
+    }
+
+    .nav-close {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      transition: background 0.15s ease;
+    }
+
+    .nav-close:hover {
+      background: rgba(0,0,0,0.05);
+    }
+
+    .nav-close:active {
+      background: rgba(0,0,0,0.08);
+    }
+
+    .nav-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--tui-front-primary);
+      line-height: 20px;
+    }
+
+    .nav-subtitle {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--tui-front-secondary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 16px;
+    }
+
+    .nav-subtitle .tabby-logo {
+      font-weight: 700;
+      color: var(--tui-front-primary);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-lang {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--tui-front-primary);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .nav-lang:hover {
+      background: rgba(0,0,0,0.05);
+    }
+
+    /* Amount Section */
+    .amount-section {
+      padding: 40px 16px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .amount-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--tui-front-secondary);
+      line-height: 18px;
+      letter-spacing: -0.16px;
+      margin-bottom: 8px;
+    }
+
+    .amount-value {
+      font-size: 35px;
+      font-weight: 600;
+      color: var(--tui-front-primary);
+      line-height: 36px;
+      letter-spacing: -0.7px;
+    }
+
+    /* Scrollable Content */
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Payment Card */
+    .payment-card {
+      background: var(--tui-bg-surface);
+      border-radius: 24px;
+      padding: 8px 0;
+    }
+
+    .card-heading {
+      padding: 8px 16px 12px;
+    }
+
+    .card-heading-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--tui-front-secondary);
+      line-height: 18px;
+      letter-spacing: -0.16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Chips */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 16px 8px;
+    }
+
+    .chip {
+      height: 40px;
+      min-width: 64px;
+      padding: 0 20px;
+      border-radius: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--tui-chip-border);
+      background: var(--tui-chip-bg);
+      color: var(--tui-front-primary);
+      transition: all 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .chip:hover:not(.chip--selected) {
+      border-color: #b8bfc7;
+      background: #f8f9fa;
+    }
+
+    .chip:active {
+      transform: scale(0.96);
+    }
+
+    .chip--selected {
+      background: var(--tui-chip-selected-bg);
+      color: var(--tui-chip-selected-text);
+      border-color: var(--tui-chip-selected-bg);
+    }
+
+    /* Divider */
+    .divider-container {
+      padding: 8px 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--tui-border-default);
+      margin: 0 16px;
+    }
+
+    /* Supercell */
+    .supercell {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      border-radius: 16px;
+      margin: 0 4px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .supercell:hover {
+      background: rgba(0,0,0,0.02);
+    }
+
+    .supercell:active {
+      background: rgba(0,0,0,0.04);
+    }
+
+    .supercell-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--tui-icon-accent-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .supercell-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .supercell-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--tui-front-primary);
+      line-height: 22px;
+      letter-spacing: -0.2px;
+    }
+
+    .supercell-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--tui-front-secondary);
+      line-height: 18px;
+      letter-spacing: -0.08px;
+      margin-top: 1px;
+    }
+
+    .supercell-chevron {
+      flex-shrink: 0;
+      color: var(--tui-front-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bottom Toolbar */
+    .toolbar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding-top: 24px;
+      background: linear-gradient(to top, #ffffff 6.58%, #ffffff 30%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.7) 70%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+    }
+
+    .toolbar-content {
+      padding: 0 16px 0;
+      pointer-events: auto;
+      background: #ffffff;
+    }
+
+    .continue-btn {
+      width: 100%;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--tui-button-bg);
+      color: var(--tui-button-text);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .continue-btn:hover {
+      background: #2d353d;
+    }
+
+    .continue-btn:active {
+      background: #0d1115;
+      transform: scale(0.985);
+    }
+
+    /* Home Indicator */
+    .home-indicator {
+      height: 34px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8px;
+      background: #ffffff;
+      pointer-events: auto;
+    }
+
+    .home-indicator-bar {
+      width: 134px;
+      height: 5px;
+      background: #000;
+      border-radius: 100px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .payment-card {
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .amount-section {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    /* Monthly amount transition */
+    .supercell-title, .supercell-subtitle {
+      transition: opacity 0.2s ease;
+    }
+
+    .supercell-title.updating, .supercell-subtitle.updating {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- iOS Status Bar -->
+    <div class="status-bar">
+      <span class="status-bar-time">9:41</span>
+      <div class="dynamic-island"></div>
+      <div class="status-bar-icons">
+        <!-- Signal -->
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+          <rect x="0" y="9" width="3" height="3" rx="0.5" fill="#1d2329"/>
+          <rect x="4.5" y="6" width="3" height="6" rx="0.5" fill="#1d2329"/>
+          <rect x="9" y="3" width="3" height="9" rx="0.5" fill="#1d2329"/>
+          <rect x="13.5" y="0" width="3" height="12" rx="0.5" fill="#1d2329"/>
+        </svg>
+        <!-- WiFi -->
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M8 3.6c2.1 0 4 .8 5.4 2.2l1.2-1.2C12.9 2.9 10.6 2 8 2S3.1 2.9 1.4 4.6l1.2 1.2C4 4.4 5.9 3.6 8 3.6z" fill="#1d2329"/>
+          <path d="M8 6.8c1.3 0 2.4.5 3.3 1.3l1.2-1.2C11.3 5.7 9.7 5.2 8 5.2S4.7 5.7 3.5 6.9l1.2 1.2c.9-.8 2-1.3 3.3-1.3z" fill="#1d2329"/>
+          <circle cx="8" cy="10.5" r="1.5" fill="#1d2329"/>
+        </svg>
+        <!-- Battery -->
+        <svg width="27" height="13" viewBox="0 0 27 13" fill="none">
+          <rect x="0.5" y="0.5" width="23" height="12" rx="2.5" stroke="#1d2329" stroke-opacity="0.35"/>
+          <rect x="2" y="2" width="20" height="9" rx="1.5" fill="#1d2329"/>
+          <path d="M25 4.5v4c.8-.4 1.3-1.1 1.3-2s-.5-1.6-1.3-2z" fill="#1d2329" opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Safari URL Bar -->
+    <div class="safari-bar">
+      <span class="safari-action" style="font-size:17px; font-weight:400; letter-spacing:-0.4px;">
+        <span style="font-size:14px; font-weight:400;">A</span>A
+      </span>
+      <span class="safari-bar-text">
+        <svg viewBox="0 0 12 14" fill="none" width="10" height="12">
+          <rect x="2" y="5" width="8" height="8" rx="1.5" stroke="#1d2329" stroke-width="1.2" fill="none"/>
+          <path d="M4 5V3.5a2 2 0 014 0V5" stroke="#1d2329" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        </svg>
+        tabby.ai
+      </span>
+      <span class="safari-action">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M13.5 8a5.5 5.5 0 11-1.6-3.9" stroke="#4285F4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13.5 2.5v2h-2" stroke="#4285F4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+      <button class="nav-close" id="closeBtn" aria-label="Close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6l12 12" stroke="#1d2329" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="nav-center">
+        <span class="nav-title">DemoStore</span>
+        <span class="nav-subtitle">Pay with <span class="tabby-logo">tabby</span></span>
+      </div>
+      <button class="nav-lang" id="langBtn">العربية</button>
+    </div>
+
+    <!-- Amount Section -->
+    <div class="amount-section">
+      <p class="amount-label">Choose how to pay</p>
+      <p class="amount-value">Ƀ 1,600</p>
+    </div>
+
+    <!-- Scrollable Content -->
+    <div class="content-area">
+      <div class="payment-card">
+        <!-- Heading -->
+        <div class="card-heading">
+          <p class="card-heading-text">Number of payments</p>
+        </div>
+
+        <!-- Chips -->
+        <div class="chips-row">
+          <button class="chip chip--selected" data-months="12">12</button>
+          <button class="chip" data-months="8">8</button>
+          <button class="chip" data-months="6">6</button>
+          <button class="chip" data-months="4">4</button>
+        </div>
+
+        <!-- Divider -->
+        <div class="divider-container">
+          <div class="divider"></div>
+        </div>
+
+        <!-- Supercell / Payment Details -->
+        <div class="supercell" id="paymentDetails">
+          <div class="supercell-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="7.5" stroke="#7c6ccd" stroke-width="1.8" stroke-dasharray="4 2.5" fill="none"/>
+              <path d="M12 7.5V12l3 1.5" stroke="#7c6ccd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="supercell-body">
+            <div class="supercell-title" id="monthlyAmount">Ƀ 156.30/mo</div>
+            <div class="supercell-subtitle" id="monthlyFee">Includes Ƀ 22.60 monthly fee</div>
+          </div>
+          <div class="supercell-chevron">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-content">
+        <button class="continue-btn" id="continueBtn">Continue</button>
+      </div>
+      <div class="home-indicator">
+        <div class="home-indicator-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Payment plan data
+    const plans = {
+      12: { monthly: '156.30', fee: '22.60' },
+      8:  { monthly: '218.50', fee: '18.50' },
+      6:  { monthly: '289.34', fee: '22.67' },
+      4:  { monthly: '425.00', fee: '25.00' }
+    };
+
+    const chips = document.querySelectorAll('.chip');
+    const monthlyAmountEl = document.getElementById('monthlyAmount');
+    const monthlyFeeEl = document.getElementById('monthlyFee');
+
+    // Chip selection
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        // Remove selected from all
+        chips.forEach(c => c.classList.remove('chip--selected'));
+        // Add selected to clicked
+        chip.classList.add('chip--selected');
+
+        const months = chip.dataset.months;
+        const plan = plans[months];
+
+        // Animate update
+        monthlyAmountEl.classList.add('updating');
+        monthlyFeeEl.classList.add('updating');
+
+        setTimeout(() => {
+          monthlyAmountEl.textContent = `Ƀ ${plan.monthly}/mo`;
+          monthlyFeeEl.textContent = `Includes Ƀ ${plan.fee} monthly fee`;
+          monthlyAmountEl.classList.remove('updating');
+          monthlyFeeEl.classList.remove('updating');
+        }, 200);
+      });
+    });
+
+    // Continue button
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      const selected = document.querySelector('.chip--selected');
+      const months = selected.dataset.months;
+      const plan = plans[months];
+      alert(`Proceeding with ${months} payments of Ƀ ${plan.monthly}/mo`);
+    });
+
+    // Close button
+    document.getElementById('closeBtn').addEventListener('click', () => {
+      alert('Checkout closed');
+    });
+
+    // Language toggle
+    document.getElementById('langBtn').addEventListener('click', () => {
+      const btn = document.getElementById('langBtn');
+      if (btn.textContent === 'العربية') {
+        btn.textContent = 'English';
+      } else {
+        btn.textContent = 'العربية';
+      }
+    });
+
+    // Payment details row
+    document.getElementById('paymentDetails').addEventListener('click', () => {
+      const selected = document.querySelector('.chip--selected');
+      const months = selected.dataset.months;
+      const plan = plans[months];
+      alert(`Payment breakdown:\n${months} monthly payments of Ƀ ${plan.monthly}\nMonthly fee: Ƀ ${plan.fee}\nTotal: Ƀ ${(parseFloat(plan.monthly) * parseInt(months)).toFixed(2)}`);
+    });
+  </script>
+</body>
+</html>
